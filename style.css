@@ -1,0 +1,405 @@
+:root {
+    --gray-color: #dfdfdf;
+    --text-main-color: #FFFFFF;
+    --background-color: #18181B;
+    --main-gradient: linear-gradient(90deg, #0CBAF1, #E95CE9);
+    --main-gradient-light: linear-gradient(90deg, rgba(12, 186, 241, 0.5), rgba(233, 92, 233, 0.5));
+}
+
+* {
+    box-sizing: border-box;
+    font-family: "Chakra Petch", sans-serif;
+    user-select: none;
+}
+
+body {
+    margin: 0;
+    color: var(--text-main-color);
+    background: var(--background-color);
+    position: relative;
+    /* ← создаем контекст для абсолютного позиционирования */
+    min-height: 100vh;
+}
+
+.header-image {
+    background-image: url("header-image.svg");
+    pointer-events: none;
+    min-height: 353px;
+    width: 736px;
+    margin-left: auto;
+    position: absolute;
+    right: 0;
+    top: -30px;
+}
+
+.header-logo__svg {
+    width: 38px;
+    height: 30px;
+}
+
+.header-logo__text {
+    background: linear-gradient(90deg, var(--text-main-color), transparent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.header-logo {
+    display: grid;
+    grid-template-columns: 38px 59px;
+    align-items: center;
+    gap: 4px;
+}
+
+.header {
+    margin: 30px 120px;
+    display: grid;
+    grid-auto-flow: column;
+    justify-content: space-between;
+}
+
+.header-menu {
+    display: grid;
+    grid-auto-flow: column;
+    gap: 64px;
+    font-weight: 300;
+    font-size: 16px;
+    align-content: center;
+}
+
+.header-menu__var:hover {
+    text-shadow: 0 0 1px currentColor;
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+.header-menu__var-arrow {
+    font-size: 12px;
+
+}
+
+.header-contact {
+    font-weight: 300;
+    font-size: 16px;
+    padding: 12px 24px;
+    border: 1px solid;
+    border-image: var(--main-gradient) 1;
+    box-sizing: border-box;
+    display: inline-block;
+}
+
+.title-subtitle {
+    font-size: 16px;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+
+.title-subtitle__subtitle {
+    font-weight: 300;
+}
+
+.title-title {
+    font-weight: 600;
+    font-size: 64px;
+}
+
+.title {
+    min-height: 350px;
+    background-image: url("title-image.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    display: grid;
+    justify-content: center;
+    align-content: space-between;
+    padding: 125px;
+    border-bottom: 0.5px solid;
+    border-image: var(--main-gradient-light) 1;
+    margin: 0 120px;
+    height: 150px;
+}
+
+
+.table-header {
+    margin-top: 125px;
+    display: grid;
+    justify-content: center;
+    align-content: space-between;
+    gap: 12px;
+}
+
+.table-header__title {
+    background: var(--main-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0 auto;
+    width: fit-content;
+}
+
+.table-header__subtitle {
+    font-size: 48px;
+    font-weight: 600;
+}
+
+.team-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(379px, 1fr));
+    gap: 48px;
+    padding: 50px 120px;
+    justify-items: center;
+    align-items: center;
+}
+
+.team-card {
+    background: rgba(37, 37, 50, 0.6);
+    border: 1px solid;
+    border-image: linear-gradient(90deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0)) 1;
+    padding: 12px;
+    width: 379px;
+    height: 503px;
+}
+
+.team-card:hover {
+    border-image: var(--main-gradient) 1;
+}
+
+.card-image {
+    position: relative;
+    overflow: hidden;
+    height: 479px;
+}
+
+/* Градиент поверх картинки */
+.card-image::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    /* Высота градиента */
+    background: linear-gradient(0deg, rgba(25, 40, 131, 1), rgba(50, 70, 188, 0));
+    z-index: 1;
+    pointer-events: none;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+
+}
+
+.card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    opacity: 0;
+    padding-bottom: 100px;
+    gap: 20px;
+}
+
+.team-card:hover .card-overlay {
+    opacity: 1;
+}
+
+.social-icons {
+    display: flex;
+    gap: 24px;
+    z-index: 2;
+}
+
+.social-icons a {
+    color: var(--text-main-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    position: relative;
+    background: transparent;
+}
+
+/* Только градиентная рамка */
+.social-icons a::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: var(--main-gradient);
+    border-radius: 50%;
+    z-index: -1;
+    padding: 2px;
+    /* ← это создаст только рамку */
+    -webkit-mask:
+        linear-gradient(var(--text-main-color) 0 0) content-box,
+        linear-gradient(var(--text-main-color) 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+.social-icons a:hover {
+    transform: scale(1.2);
+}
+
+.card-info {
+    position: absolute;
+    bottom: 0px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 2;
+    padding: 10px;
+}
+
+.card-position {
+    font-size: 14px;
+    font-weight: 400;
+    color: #B0B0B2;
+    margin: 0;
+}
+
+.card-name {
+    font-weight: 400;
+    font-size: 20px;
+    margin: 0 0 4px 0;
+}
+
+
+
+
+.fact {
+    background-image: url("fact-image.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 209px;
+
+    justify-items: center;
+    align-items: center;
+
+    margin: 100px 0;
+}
+
+.fact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, auto);
+    gap: 12px;
+    justify-items: center;
+    align-items: center;
+    text-align: center;
+    width: 913px;
+}
+
+.fact-grid-title {
+    margin-top: 50px;
+    background: var(--main-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    font-size: 16px;
+    font-weight: 500;
+    width: fit-content;
+    grid-row: 1;
+}
+
+.fact-grid-numbers {
+    font-size: 48px;
+    font-weight: 500;
+    grid-row: 2;
+}
+
+.subscribe {
+    margin: 0 120px;
+    margin-bottom: 75px;
+    background: var(--main-gradient);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* ← две колонки: текст и поле ввода */
+    align-items: center;
+    /* ← выравнивание по вертикали */
+    justify-items: center;
+    gap: 40px;
+    /* ← расстояние между колонками */
+    padding: 38px 74px;
+}
+
+.subscribe-text {
+    font-weight: 600;
+    font-size: 40px;
+}
+
+.email {
+    display: flex;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.07);
+    width: 365px;
+}
+
+.email-input {
+    flex: 1;
+    padding: 12px 16px;
+    background: transparent;
+    color: var(--text-main-color);
+    border: none;
+    font-size: 16px;
+}
+
+.email-input::placeholder {
+    color: var(--text-main-color);
+}
+
+.email-input:focus {
+    outline: none;
+}
+
+.email-button {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.21);
+    border: none;
+    color: var(--text-main-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.copyright {
+    font-size: 16px;
+    display: flex;
+    justify-content: center;
+    padding: 50px 0;
+}
+
+.footer-image {
+    background-image: url("footer-image.svg");
+    pointer-events: none;
+    min-height: 498px;
+    width: 1011px;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+}

@@ -1,0 +1,192 @@
+@media (max-width: 480px) {
+    .header {
+        margin: 42px 16px;
+        grid-template-columns: auto auto;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .header-menu {
+        display: none;
+    }
+
+    .header-contact {
+        padding: 8px;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0;
+    }
+
+    .header-contact::before {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background-image: url("header-media.svg");
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+
+    .header-image {
+        width: 100%;
+        top: -42px;
+        right: -16px;
+        background-size: contain; 
+        background-repeat: no-repeat;
+    }
+
+    .header-logo {
+        grid-template-columns: 30px 50px;
+    }
+
+    .header-logo__svg {
+        width: 30px;
+        height: 24px;
+    }
+
+    .header-logo__text {
+        font-size: 14px;
+    }
+
+    .title {
+        margin: 0 20px;
+        padding: 80px 20px;
+        height: auto;
+        min-height: 200px;
+        background-size: cover;
+        text-align: center;
+    }
+
+    .title-title {
+        font-size: 32px;
+    }
+
+    .title-subtitle {
+        font-size: 16px;
+        justify-content: center;
+    }
+
+    .title-subtitle__subtitle {
+        font-size: 16px;
+    }
+
+    .table-header {
+        margin: 80px 0 0 0;
+        text-align: center;
+    }
+
+    .table-header__title {
+        font-size: 21px;
+    }
+
+    .table-header__subtitle {
+        font-size: 36px;
+    }
+
+    .team-cards {
+        margin: 0;
+        padding: 30px 20px;
+        grid-template-columns: 1fr;
+        gap: 30px;
+        justify-items: center;
+    }
+
+    .team-card {
+        width: 100%;
+        max-width: 350px;
+        margin: 0 auto;
+    }
+
+    .card-name {
+        font-size: 20px;
+    }
+
+    .card-position {
+        font-size: 14px;
+    }
+
+
+    .fact {
+        display: none;
+    }
+
+    .subscribe {
+        margin: 0 20px;
+        padding: 30px 20px;
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .subscribe-text {
+        font-size: 20px;
+        text-align: center;
+    }
+
+    .email {
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    .footer-box {
+        margin: 0 20px;
+        flex-direction: column;
+        gap: 40px;
+        padding: 40px 0;
+    }
+
+    .footer-box__logo {
+        height: auto;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .footer-box__table {
+        height: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        /* ← ДВЕ КОЛОНКИ В СТРОКУ */
+        grid-template-rows: auto auto;
+        /* ← ДВЕ СТРОКИ */
+        gap: 20px;
+    }
+
+    /* Первые две колонки в первой строке */
+    .footer-box__table-column:nth-child(1),
+    .footer-box__table-column:nth-child(2) {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        grid-row: 1;
+        /* ← ПЕРВАЯ СТРОКА */
+    }
+
+    /* Третья колонка на всю ширину во второй строке */
+    .footer-box__table-column:nth-child(3) {
+        grid-column: 1 / -1;
+        /* ← ЗАНИМАЕТ ВСЕ КОЛОНКИ */
+        grid-row: 2;
+        /* ← ВТОРАЯ СТРОКА */
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .footer-image {
+        min-height: 200px;
+        background-size: contain; 
+        background-repeat: no-repeat;
+    }
+
+    .copyright {
+        margin: 0;
+        padding: 30px 20px;
+        text-align: center;
+    }
+}

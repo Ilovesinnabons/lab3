@@ -1,0 +1,62 @@
+:root {
+    --gray-color: #dfdfdf;
+    --text-main-color: #FFFFFF;
+    --background-color: #18181B;
+    --main-gradient-light: linear-gradient(90deg, rgba(12, 186, 241, 0.5), rgba(233, 92, 233, 0.5));
+}
+
+.footer-box {
+    margin: 0 120px;
+    border-bottom: 0.5px solid;
+    border-image: var(--main-gradient-light) 1;
+    display: flex;
+    gap: 40px;
+    padding: 40px 0;
+    justify-content: space-around;
+}
+
+.footer-box__logo {
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.footer-box__table {
+    height: 250px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    font-size: 16px;
+    color: var(--text-main-color);
+}
+
+.footer-box__table-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.footer-box__table-title {
+    font-weight: 600;
+}
+
+.footer-box__table-item {
+    font-weight: 300;
+}
+
+.footer-box__table-item:hover {
+    color: var(--gray-color);
+    cursor: pointer;
+}
+
+.grid-item-icon {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.footer-box__table-item-icon {
+    width: 20px;
+    height: 20px;
+}
